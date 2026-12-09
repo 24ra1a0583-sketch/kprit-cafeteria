@@ -3,6 +3,8 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addToCart } from './CartSlice';
 import './NonVeg.css';
+import 'react-toastify/dist/ReactToastify.css';
+import { toast, ToastContainer } from 'react-toastify';
 
 function NonVeg() {
 
@@ -66,35 +68,11 @@ function NonVeg() {
     }
   ];
 
-  // Get quantity from Redux cart
-  const getQuantity = (id) => {
-    return cart.find(item => item.id === id)?.quantity || 0;
-  };
-
-  // Total cart items
-  const totalItems = cart.reduce(
-    (sum, item) => sum + item.quantity, 0
-  );
-
-  // Total cart price
-  const totalPrice = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity, 0
-  );
 
   return (
     <div className="nonveg-page">
-
+      <ToastContainer position="top-center" autoClose={2000} />
       {/* Restaurant Header */}
-      <header className="nonveg-header">
-        <h1>KPRIT Cafeteria</h1>
-        <p>Delicious Food | Quality Taste | Happy Students</p>
-
-        <div className="nonveg-details">
-          <span>⭐ 4.5 Rating</span>
-          <span>🕒 15-30 min</span>
-          <span>📍 KPRIT Campus</span>
-        </div>
-      </header>
 
       {/* Menu Heading */}
       <div className="nonveg-menu-heading">
@@ -110,10 +88,6 @@ function NonVeg() {
 
             <div className="nonveg-image">
               <img src={item.image} alt={item.name} />
-
-              <span className="nonveg-badge">
-                🔴 NON-VEG
-              </span>
             </div>
 
             <div className="nonveg-info">
@@ -137,45 +111,17 @@ function NonVeg() {
               <div className="nonveg-action">
                 <button
                   className="nonveg-add-btn"
-                  onClick={() => dispatch(addToCart(item))}
+                  onClick={() => {dispatch(addToCart(item));toast.success(`Product ${item.name} added to cart successfully!`)}}
                 >
                   ADD TO CART
                 </button>
               </div>
-
-              {/* Item Quantity and Total */}
-              {getQuantity(item.id) > 0 && (
-                <p className="nonveg-item-total">
-                  Quantity: {getQuantity(item.id)} |
-                  Item Total: ₹{item.price * getQuantity(item.id)}
-                </p>
-              )}
 
             </div>
           </div>
         ))}
 
       </div>
-
-      {/* Cart Summary */}
-      {totalItems > 0 && (
-        <div className="nonveg-cart-bar">
-
-          <div>
-            <h3>{totalItems} Items Added</h3>
-            <p>Total Amount: ₹{totalPrice}</p>
-          </div>
-
-          <button onClick={() =>
-            alert(
-              `Your cart has ${totalItems} items. Total: ₹${totalPrice}`
-            )
-          }>
-            View Cart →
-          </button>
-
-        </div>
-      )}
 
       {/* Footer */}
       <footer className="nonveg-footer">

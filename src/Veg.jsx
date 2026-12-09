@@ -2,6 +2,8 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addToCart } from './CartSlice';
 import './Veg.css';
+import 'react-toastify/dist/ReactToastify.css';
+import { toast, ToastContainer } from 'react-toastify/unstyled';
 
 function Veg() {
 
@@ -64,36 +66,9 @@ function Veg() {
       desc: "Spicy chickpeas served with fluffy bhature."
     }
   ];
-
-  // Get item quantity from Redux cart
-  const getQuantity = (id) => {
-    return cart.find(item => item.id === id)?.quantity || 0;
-  };
-
-  // Calculate total cart items
-  const totalItems = cart.reduce(
-    (sum, item) => sum + item.quantity, 0
-  );
-
-  // Calculate total cart price
-  const totalPrice = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity, 0
-  );
-
   return (
     <div className="zomato-page">
-
-      {/* Restaurant Header */}
-      <div className="restaurant-header">
-        <h1>KPRIT Cafeteria</h1>
-        <p>Delicious Food, Happy Students!</p>
-
-        <div className="restaurant-details">
-          <span>⭐ 4.5 Rating</span>
-          <span>🕒 15-30 min</span>
-          <span>📍 KPRIT Campus</span>
-        </div>
-      </div>
+      <ToastContainer position="top-center" autoClose={2000} />
 
       {/* Menu Heading */}
       <div className="menu-heading">
@@ -109,10 +84,6 @@ function Veg() {
 
             <div className="food-image">
               <img src={item.image} alt={item.name} />
-
-              <span className="veg-badge">
-                🟢 PURE VEG
-              </span>
             </div>
 
             <div className="food-info">
@@ -138,48 +109,16 @@ function Veg() {
               <div className="food-action">
                 <button
                   className="add-btn"
-                  onClick={() => dispatch(addToCart(item))}
+                  onClick={() => {dispatch(addToCart(item));toast.success(`Product ${item.name} added to cart successfully!`)}}
                 >
                   ADD TO CART
                 </button>
               </div>
-
-              {/* Item Quantity and Total */}
-              {getQuantity(item.id) > 0 && (
-                <p className="item-total">
-                  Quantity: {getQuantity(item.id)} |
-                  Item Total: ₹{item.price * getQuantity(item.id)}
-                </p>
-              )}
-
             </div>
           </div>
         ))}
 
       </div>
-
-      {/* Cart Summary */}
-      {totalItems > 0 && (
-        <div className="cart-bar">
-
-          <div>
-            <h3>{totalItems} Items Added</h3>
-            <p>Total Amount: ₹{totalPrice}</p>
-          </div>
-
-          <button
-            onClick={() =>
-              alert(
-                `Your cart has ${totalItems} items. Total: ₹${totalPrice}`
-              )
-            }
-          >
-            View Cart →
-          </button>
-
-        </div>
-      )}
-
       {/* Footer */}
       <footer className="zomato-footer">
         <h3>KPRIT Cafeteria</h3>

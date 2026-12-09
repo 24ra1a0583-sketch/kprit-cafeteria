@@ -1,0 +1,266 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.cart-page {
+  min-height: 100vh;
+  background: #f8f6fc;
+  font-family: Arial, sans-serif;
+  padding-bottom: 30px;
+  animation: cartFade 0.7s ease;
+}
+
+@keyframes cartFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Heading */
+.cart-heading {
+  background: linear-gradient(120deg, #56368b, #9875c8);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.cart-heading h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.cart-heading p {
+  font-size: 15px;
+}
+
+/* Cart Container */
+.cart-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+  padding: 35px 8%;
+  align-items: start;
+}
+
+/* Cart Items */
+.cart-items {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.cart-items h2,
+.cart-summary h2 {
+  color: #56368b;
+  margin-bottom: 22px;
+  font-size: 22px;
+}
+
+/* Individual Item */
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid #eeeeee;
+  animation: itemAppear 0.5s ease;
+}
+
+@keyframes itemAppear {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item-image {
+  width: 105px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-info h3 {
+  color: #333;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.cart-item-info p {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.cart-item-info h4 {
+  color: #267e3e;
+  font-size: 14px;
+  margin-top: 7px;
+}
+
+/* Small Remove Button */
+.remove-btn {
+  background: #fff0f1;
+  color: #e23744;
+  border: 1px solid #e23744;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.remove-btn:hover {
+  background: #e23744;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Bill Summary */
+.cart-summary {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 20px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid #eeeeee;
+  color: #555;
+  font-size: 14px;
+}
+
+.grand-total {
+  color: #56368b;
+  font-size: 18px;
+  font-weight: bold;
+  border-bottom: none;
+  margin-top: 10px;
+}
+
+/* Checkout Button */
+.checkout-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  background: linear-gradient(120deg, #56368b, #9875c8);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.checkout-btn:hover {
+  background: #43276f;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(86,54,139,0.25);
+}
+
+/* Empty Cart */
+.empty-cart {
+  text-align: center;
+  background: white;
+  width: 80%;
+  margin: 50px auto;
+  padding: 65px 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.empty-cart h2 {
+  color: #56368b;
+  margin-bottom: 12px;
+}
+
+.empty-cart p {
+  color: #777;
+}
+
+/* Footer */
+.cart-footer {
+  background: #292929;
+  color: white;
+  text-align: center;
+  padding: 30px;
+  margin-top: 40px;
+  line-height: 1.8;
+}
+
+.cart-footer:hover {
+  background: #3b3150;
+}
+
+/* Responsive */
+@media(max-width: 850px) {
+  .cart-container {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-summary {
+    position: static;
+  }
+}
+
+@media(max-width: 550px) {
+  .cart-container {
+    padding: 20px 4%;
+  }
+
+  .cart-items {
+    padding: 15px;
+  }
+
+  .cart-item {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .cart-item-image {
+    width: 80px;
+    height: 80px;
+  }
+
+  .cart-item-info h3 {
+    font-size: 14px;
+  }
+
+  .remove-btn {
+    margin-left: auto;
+  }
+
+  .cart-heading h1 {
+    font-size: 26px;
+  }
+}
