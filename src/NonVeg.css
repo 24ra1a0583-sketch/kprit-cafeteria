@@ -1,0 +1,446 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.nonveg-page {
+  background: #ffffff;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  padding-bottom: 100px;
+  animation: pageFade 0.8s ease;
+}
+
+/* Animations */
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes numberPop {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* Header */
+.nonveg-header {
+  background: linear-gradient(120deg, #56368b, #9875c8);
+  background-size: 200% 200%;
+  color: white;
+  padding: 35px 8%;
+  animation: headerGradient 7s ease infinite,
+             slideDown 0.8s ease;
+}
+
+@keyframes headerGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.nonveg-header h1 {
+  font-size: 35px;
+  margin-bottom: 10px;
+  transition: letter-spacing 0.3s ease;
+}
+
+.nonveg-header h1:hover {
+  letter-spacing: 1.5px;
+}
+
+.nonveg-header p {
+  font-size: 16px;
+}
+
+.nonveg-details {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.nonveg-details span {
+  transition: transform 0.3s ease;
+}
+
+.nonveg-details span:hover {
+  transform: translateY(-3px);
+}
+
+/* Menu Heading */
+.nonveg-menu-heading {
+  padding: 35px 8% 20px;
+  animation: fadeUp 0.8s ease;
+}
+
+.nonveg-menu-heading h2 {
+  color: #292929;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.nonveg-menu-heading p {
+  color: #777;
+}
+
+/* Food Grid */
+.nonveg-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 15px 8%;
+}
+
+/* Food Card */
+.nonveg-card {
+  background: white;
+  border: 1px solid #eeeeee;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.4s ease,
+              box-shadow 0.4s ease,
+              border-color 0.4s ease;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+  animation: cardAppear 0.7s ease both;
+}
+
+.nonveg-card:nth-child(1) { animation-delay: 0.1s; }
+.nonveg-card:nth-child(2) { animation-delay: 0.2s; }
+.nonveg-card:nth-child(3) { animation-delay: 0.3s; }
+.nonveg-card:nth-child(4) { animation-delay: 0.4s; }
+.nonveg-card:nth-child(5) { animation-delay: 0.5s; }
+.nonveg-card:nth-child(6) { animation-delay: 0.6s; }
+
+.nonveg-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(86,54,139,0.18);
+  border-color: #d8c5f5;
+}
+
+/* Food Image */
+.nonveg-image {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+}
+
+.nonveg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease,
+              filter 0.5s ease;
+}
+
+.nonveg-card:hover .nonveg-image img {
+  transform: scale(1.1);
+  filter: brightness(1.05);
+}
+
+.nonveg-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: white;
+  color: #c62828;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: bold;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+
+.nonveg-badge:hover {
+  transform: scale(1.1);
+}
+
+/* Food Information */
+.nonveg-info {
+  padding: 18px;
+}
+
+.nonveg-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.nonveg-title-row h3 {
+  color: #333;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.nonveg-card:hover .nonveg-title-row h3 {
+  color: #e23744;
+}
+
+.nonveg-rating {
+  background: #267e3e;
+  color: white;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  transition: transform 0.3s ease;
+}
+
+.nonveg-rating:hover {
+  transform: scale(1.1);
+}
+
+.nonveg-desc {
+  color: #777;
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.5;
+  min-height: 40px;
+}
+
+.nonveg-food-details {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  color: #444;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Add Button */
+.nonveg-action {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nonveg-add-btn {
+  background: #e23744;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(226,55,68,0.15);
+}
+
+.nonveg-add-btn:hover {
+  background: #c82333;
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 7px 16px rgba(226,55,68,0.3);
+}
+
+.nonveg-add-btn:active {
+  transform: scale(0.94);
+}
+
+/* Quantity Buttons */
+.nonveg-quantity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #fff0f1;
+  padding: 5px 12px;
+  border-radius: 7px;
+  transition: box-shadow 0.3s ease;
+}
+
+.nonveg-quantity:hover {
+  box-shadow: 0 4px 12px rgba(226,55,68,0.15);
+}
+
+.nonveg-quantity button {
+  background: transparent;
+  color: #e23744;
+  border: none;
+  font-size: 23px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.nonveg-quantity button:hover {
+  transform: scale(1.3);
+}
+
+.nonveg-quantity button:active {
+  transform: scale(0.85);
+}
+
+.nonveg-quantity span {
+  color: #e23744;
+  font-weight: bold;
+  font-size: 17px;
+  animation: numberPop 0.25s ease;
+}
+
+/* Item Total */
+.nonveg-item-total {
+  color: #267e3e;
+  font-weight: bold;
+  font-size: 13px;
+  margin-top: 12px;
+  text-align: right;
+}
+
+/* Cart Bar */
+.nonveg-cart-bar {
+  position: fixed;
+  bottom: 15px;
+  left: 5%;
+  width: 90%;
+  background: #e23744;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  z-index: 100;
+  animation: cartSlide 0.6s ease,
+             cartFloat 3s ease-in-out infinite;
+}
+
+@keyframes cartSlide {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cartFloat {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  50% {
+    box-shadow: 0 8px 25px rgba(226,55,68,0.35);
+  }
+}
+
+.nonveg-cart-bar p {
+  margin-top: 5px;
+}
+
+.nonveg-cart-bar button {
+  background: white;
+  color: #e23744;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nonveg-cart-bar button:hover {
+  background: #fff0f1;
+  transform: scale(1.06);
+}
+
+.nonveg-cart-bar button:active {
+  transform: scale(0.94);
+}
+
+/* Footer */
+.nonveg-footer {
+  background: #292929;
+  color: white;
+  text-align: center;
+  padding: 30px;
+  margin-top: 40px;
+  line-height: 1.8;
+  transition: background 0.4s ease;
+}
+
+.nonveg-footer:hover {
+  background: #3b3150;
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+  .nonveg-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .nonveg-container {
+    grid-template-columns: 1fr;
+    padding: 15px 5%;
+  }
+
+  .nonveg-header h1 {
+    font-size: 27px;
+  }
+
+  .nonveg-details {
+    gap: 12px;
+  }
+
+  .nonveg-cart-bar {
+    left: 3%;
+    width: 94%;
+    padding: 12px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

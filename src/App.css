@@ -1,0 +1,74 @@
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  position: relative;
+  z-index: 100;
+}
+
+/* LOGO */
+.logo {
+  color: #4f46e5;
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+/* NAVIGATION */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* NAVIGATION BUTTONS */
+.navbar a {
+  text-decoration: none;
+  color: #4f46e5;
+  background: #eef2ff;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+/* HOVER ANIMATION */
+.navbar a:hover {
+  color: white;
+  background: linear-gradient(135deg, #6366f1, #9333ea);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(99,102,241,0.3);
+}
+
+/* PAGE CONTENT */
+.main-content {
+  padding: 25px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 650px) {
+  .header {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 12px;
+  }
+
+  .navbar {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .navbar a {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}
