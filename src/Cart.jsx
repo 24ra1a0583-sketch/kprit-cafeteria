@@ -1,25 +1,39 @@
 
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { removeFromCart } from './CartSlice';
+import {
+  ClearCart,
+  DecCount,
+  IncCount,
+  removeFromCart
+} from './CartSlice';
+
 import './Cart.css';
+import { toast, ToastContainer } from "react-toastify";
 
 function Cart() {
 
   const dispatch = useDispatch();
   const cart = useSelector(state => state.cart);
 
-  const totalItems = cart.reduce(
-    (sum, item) => sum + item.quantity, 0
-  );
-
+  // Calculate total price
   const totalPrice = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity, 0
+    (sum, item) => sum + Number(item.price) * item.quantity, 0
   );
 
+  // Delivery charge
+  const deliveryCharge = cart.length > 0 ? 30 : 0;
+
+  // Grand total
+  const grandTotal = totalPrice + deliveryCharge;
+
+  // Clear Cart
   return (
     <div className="cart-page">
 
+      <ToastContainer position="top-right" autoClose={2500} />
+
+      {/* Heading */}
       <div className="cart-heading">
         <h1>🛒 My Cart</h1>
         <p>Review your orders at KPRIT Cafeteria</p>
@@ -36,10 +50,19 @@ function Cart() {
 
         <div className="cart-container">
 
-          {/* Order Details */}
+          {/* LEFT SIDE - ORDER DETAILS */}
           <div className="cart-items">
 
             <h2>Order Details</h2>
+
+            <button
+                    onClick={() => {
+                      dispatch(ClearCart());
+                      toast.error(`Cart was empty!......`);
+                    }}
+                  >
+                    Clear Cart
+                  </button>
 
             {cart.map(item => (
 
@@ -57,57 +80,79 @@ function Cart() {
 
                   <p>Price: ₹{item.price}</p>
 
-                  <p>Quantity: {item.quantity}</p>
-
                   <h4>
                     Item Total: ₹{item.price * item.quantity}
                   </h4>
 
                 </div>
 
+                {/* QUANTITY CONTROLS */}
+                <div className="quantity-controls">
+
+                  <button
+                    onClick={() => {
+                      dispatch(DecCount(item));
+                      toast.warn(`${item.name} quantity decreased!`);
+                    }}
+                  >
+                    -
+                  </button>
+
+                  <span>{item.quantity}</span>
+
+                  <button
+                    onClick={() => {
+                      dispatch(IncCount(item));
+                      toast.success(`${item.name} quantity increased!`);
+                    }}
+                  >
+                    +
+                  </button>
+
+                </div>
+
+                {/* REMOVE BUTTON */}
                 <button
-                className="remove-btn" onClick={() => {
-                  if (window.confirm(`Are you sure you want to remove ${item.name} from your cart?`)) {
-                    dispatch(removeFromCart(item.id));
-                    alert(`${item.name} removed from cart successfully!`);
-                  }
-                }
-              }
-              title="Remove item"
-              >
-                Remove
-                </button>
+                    onClick={() => {
+                      dispatch(removeFromCart(item));
+                      toast.error(`${item.name} removed from cart successfully!`);
+                    }}
+                  >
+                    Remove
+                  </button>
+
               </div>
 
             ))}
 
           </div>
 
-          {/* Bill Summary */}
+
+          {/* RIGHT SIDE - BILL SUMMARY */}
           <div className="cart-summary">
 
             <h2>Bill Summary</h2>
 
             <div className="summary-row">
-              <span>Total Items</span>
-              <span>{totalItems}</span>
+              <span>Price</span>
+              <span>₹{totalPrice}</span>
             </div>
 
             <div className="summary-row">
-              <span>Total Products</span>
-              <span>{cart.length}</span>
+              <span>Delivery Charge</span>
+              <span>₹{deliveryCharge}</span>
             </div>
 
             <div className="summary-row grand-total">
               <span>Grand Total</span>
-              <span>₹{totalPrice}</span>
+              <span>₹{grandTotal}</span>
             </div>
 
             <button
               className="checkout-btn"
               onClick={() => alert("Order placed successfully!")}
             >
-              Place Order
+              Place Order →
             </button>
 
           </div>
@@ -116,7 +161,7 @@ function Cart() {
 
       )}
 
-      {/* Footer */}
+      {/* FOOTER */}
       <footer className="cart-footer">
         <h3>KPRIT Cafeteria</h3>
         <p>Good Food | Great Taste | Happy Campus</p>

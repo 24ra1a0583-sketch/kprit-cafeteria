@@ -120,15 +120,9 @@ function Beverages() {
     <div className="beverage-page">
 
       <ToastContainer
-        position="top-center"
+        position="top-right"
         autoClose={2000}
       />
-
-      {/* Menu Heading */}
-      <div className="beverage-heading">
-        <h2>Refreshing Beverages 🥤</h2>
-        <p>Enjoy our delicious coffees, teas, cool drinks and fresh juices</p>
-      </div>
 
       {/* Beverage Cards */}
       <div className="beverage-container">

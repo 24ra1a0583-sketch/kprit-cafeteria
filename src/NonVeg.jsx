@@ -71,14 +71,8 @@ function NonVeg() {
 
   return (
     <div className="nonveg-page">
-      <ToastContainer position="top-center" autoClose={2000} />
-      {/* Restaurant Header */}
+      <ToastContainer position="top-right" autoClose={2000} />
 
-      {/* Menu Heading */}
-      <div className="nonveg-menu-heading">
-        <h2>Non-Vegetarian Menu 🍗</h2>
-        <p>Enjoy our delicious non-vegetarian dishes</p>
-      </div>
 
       {/* Food Cards */}
       <div className="nonveg-container">

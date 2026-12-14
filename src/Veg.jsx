@@ -68,13 +68,8 @@ function Veg() {
   ];
   return (
     <div className="zomato-page">
-      <ToastContainer position="top-center" autoClose={2000} />
+      <ToastContainer position="top-right" autoClose={2000} />
 
-      {/* Menu Heading */}
-      <div className="menu-heading">
-        <h2>Pure Veg Menu 🥗</h2>
-        <p>Explore our delicious vegetarian dishes</p>
-      </div>
 
       {/* Food Cards */}
       <div className="zomato-container">
