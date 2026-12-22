@@ -1,27 +1,27 @@
+import React from 'react'; // Used to import the React library.
+import { useDispatch } from 'react-redux'; // Used to send actions to the Redux store.
+import { addToCart } from './CartSlice'; // Used to import the addToCart action from CartSlice.
+import './Beverages.css'; // Used to import CSS styles for the Beverages component.
 
-import React from 'react';
-import { useDispatch } from 'react-redux';
-import { addToCart } from './CartSlice';
-import './Beverages.css';
+import { toast, ToastContainer } from 'react-toastify'; // Used to import toast notifications and their container.
+import 'react-toastify/dist/ReactToastify.css'; // Used to import default toast notification styles.
 
-import { toast, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+function Beverages() { // Used to create a Beverages functional component.
 
-function Beverages() {
+  const dispatch = useDispatch(); // Used to send actions to the Redux store.
 
-  const dispatch = useDispatch();
+  const items = [ // Used to store all beverage items in an array.
 
-  const items = [
     // Coffee
     {
-      id: 201,
-      name: "Hot Coffee",
-      category: "COFFEE",
-      price: 30,
-      rating: "4.5",
-      time: "5 min",
-      image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600",
-      desc: "Freshly brewed hot coffee with rich aroma."
+      id: 201, // Used to assign a unique ID to the beverage.
+      name: "Hot Coffee", // Used to store the beverage name.
+      category: "COFFEE", // Used to store the beverage category.
+      price: 30, // Used to store the beverage price.
+      rating: "4.5", // Used to store the beverage rating.
+      time: "5 min", // Used to store the preparation time.
+      image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600", // Used to store the beverage image URL.
+      desc: "Freshly brewed hot coffee with rich aroma." // Used to store the beverage description.
     },
     {
       id: 202,
@@ -74,7 +74,7 @@ function Beverages() {
       price: 35,
       rating: "4.4",
       time: "3 min",
-      image: "data:image/jpeg;base64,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",
+      image: "data:image/jpeg;base64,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...etc",
       desc: "Refreshing lemon soda with a tangy taste."
     },
 
@@ -111,57 +111,57 @@ function Beverages() {
     }
   ];
 
-  const handleAddToCart = (item) => {
-    dispatch(addToCart(item));
-    toast.success(`${item.name} added to cart successfully!`);
+  const handleAddToCart = (item) => { // Used to create a function that receives the selected beverage item.
+    dispatch(addToCart(item)); // Used to send the addToCart action to Redux and add the selected beverage to the cart.
+    toast.success(`${item.name} added to cart successfully!`); // Used to display a success notification after adding the beverage.
   };
 
-  return (
-    <div className="beverage-page">
+  return ( // Used to return JSX content to display on the webpage.
+    <div className="beverage-page"> {/* Used to create the main beverages page container. */}
 
       <ToastContainer
-        position="top-right"
-        autoClose={2000}
+        position="top-right" // Used to display toast notifications at the top-right corner.
+        autoClose={2000} // Used to automatically close notifications after 2 seconds.
       />
 
       {/* Beverage Cards */}
-      <div className="beverage-container">
+      <div className="beverage-container"> {/* Used to arrange all beverage cards. */}
 
-        {items.map(item => (
-          <div className="beverage-card" key={item.id}>
+        {items.map(item => ( // Used to loop through the items array and display each beverage.
+          <div className="beverage-card" key={item.id}> {/* Used to create an individual beverage card with a unique key. */}
 
-            <div className="beverage-image">
-              <img src={item.image} alt={item.name} />
+            <div className="beverage-image"> {/* Used to create a container for the beverage image. */}
+              <img src={item.image} alt={item.name} /> {/* Used to display the beverage image and provide alternative text. */}
 
-              <span className="beverage-badge">
-                {item.category}
+              <span className="beverage-badge"> {/* Used to create a badge for displaying the beverage category. */}
+                {item.category} {/* Used to display the category of the beverage. */}
               </span>
             </div>
 
-            <div className="beverage-info">
+            <div className="beverage-info"> {/* Used to display beverage information. */}
 
-              <div className="beverage-title">
-                <h3>{item.name}</h3>
+              <div className="beverage-title"> {/* Used to create a section for the beverage name and rating. */}
+                <h3>{item.name}</h3> {/* Used to display the beverage name. */}
 
-                <span className="beverage-rating">
-                  ⭐ {item.rating}
+                <span className="beverage-rating"> {/* Used to create a section for displaying the beverage rating. */}
+                  ⭐ {item.rating} {/* Used to display the star symbol and beverage rating. */}
                 </span>
               </div>
 
-              <p className="beverage-desc">
-                {item.desc}
+              <p className="beverage-desc"> {/* Used to create a paragraph for the beverage description. */}
+                {item.desc} {/* Used to display the beverage description. */}
               </p>
 
-              <div className="beverage-details">
-                <span>₹{item.price}</span>
-                <span>🕒 {item.time}</span>
+              <div className="beverage-details"> {/* Used to display the beverage price and preparation time. */}
+                <span>₹{item.price}</span> {/* Used to display the beverage price in Indian rupees. */}
+                <span>🕒 {item.time}</span> {/* Used to display the estimated preparation time. */}
               </div>
 
               {/* Add To Cart */}
-              <div className="beverage-action">
+              <div className="beverage-action"> {/* Used to create a section for the Add To Cart button. */}
                 <button
-                  className="beverage-add-btn"
-                  onClick={() => handleAddToCart(item)}
+                  className="beverage-add-btn" // Used to apply CSS styles to the Add To Cart button.
+                  onClick={() => handleAddToCart(item)} // Used to call handleAddToCart when the button is clicked and pass the selected item.
                 >
                   ADD TO CART
                 </button>
@@ -174,14 +174,14 @@ function Beverages() {
       </div>
 
       {/* Footer */}
-      <footer className="beverage-footer">
-        <h3>KPRIT Cafeteria</h3>
-        <p>Good Food | Great Taste | Happy Campus</p>
-        <p>© 2026 KPRIT Cafeteria</p>
+      <footer className="beverage-footer"> {/* Used to create the footer section at the bottom of the page. */}
+        <h3>KPRIT Cafeteria</h3> {/* Used to display the cafeteria name. */}
+        <p>Good Food | Great Taste | Happy Campus</p> {/* Used to display the cafeteria slogan. */}
+        <p>© 2026 KPRIT Cafeteria</p> {/* Used to display the copyright information. */}
       </footer>
 
     </div>
   );
 }
 
-export default Beverages;
+export default Beverages; // Used to export the Beverages component so it can be imported into other files.
