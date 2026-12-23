@@ -35,7 +35,8 @@ function Login() { // Used to create a Login functional component.
   };
 
   let SigninLogics = () => { // Used to create a function for navigating to the registration page.
-    navigate("/signin"); // Used to navigate to the Signin page.
+    navigate("/signin");
+    reset();  // Used to navigate to the Signin page.
   };
 
   return ( // Used to return JSX content to display on the webpage.
@@ -58,8 +59,8 @@ function Login() { // Used to create a Login functional component.
           />
 
           <input
-            type="password" // Used to accept a password and hide its characters.
-            placeholder="Password" // Used to display a hint inside the password input field.
+            type="password"
+            placeholder="Password"
             {...register("password", { required: true })} // Used to register the password field and make it mandatory.
           />
 
@@ -69,14 +70,14 @@ function Login() { // Used to create a Login functional component.
 
         </form>
 
-        <p className="signup-text"> {/* Used to display a message for new users. */}
+        <p className="signup-text">
           If you are new, please create an account:
         </p>
 
         <button
-          type="button" // Used to create a normal button without submitting the form.
-          className="signup-btn" // Used to apply CSS styles to the Sign Up button.
-          onClick={SigninLogics} // Used to call SigninLogics when the button is clicked.
+          type="button"
+          className="signup-btn" 
+          onClick={SigninLogics}
         >
           Sign Up
         </button>
